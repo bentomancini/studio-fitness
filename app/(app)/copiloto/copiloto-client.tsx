@@ -34,7 +34,7 @@ const MENSAGEM_INICIAL: MensagemItem = {
   id: "boas-vindas",
   role: "assistant",
   content:
-    "Olá! Sou o seu Copiloto inteligente do **Studio Brenno Mancini**, alimentado pelo **Claude**.\n\nPosso consultar e marcar aulas, desmarcar alunos, verificar mensalidades atrasadas ou dar baixa em pagamentos. Como posso te ajudar agora?",
+    "Olá! Sou o Claude, assistente do Studio Brenno Mancini.\n\nPosso consultar e marcar aulas, desmarcar alunos, verificar mensalidades atrasadas ou dar baixa em pagamentos. Como posso te ajudar agora?",
 };
 
 const SUGESTOES = [
@@ -162,7 +162,7 @@ export function CopilotoClient() {
         {
           id: `assistant-erro-${idContadorRef.current}`,
           role: "assistant",
-          content: "Erro de conexão ao comunicar com o servidor do Copiloto.",
+          content: "Erro de conexão ao comunicar com o Claude.",
           erro: true,
         },
       ]);
@@ -181,15 +181,9 @@ export function CopilotoClient() {
             <ClaudeIcon className="h-5 w-5" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-sm font-bold tracking-tight text-white">
-                Copiloto Claude
-              </h1>
-              <span className="flex items-center gap-1 rounded-full border border-[#D97757]/30 bg-[#D97757]/15 px-2 py-0.5 text-[10px] font-semibold text-[#EA8466]">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Online
-              </span>
-            </div>
+            <h1 className="text-sm font-bold tracking-tight text-white">
+              Claude
+            </h1>
             <p className="text-[11px] text-zinc-400">
               Operações de agenda, alunos e cobranças
             </p>
@@ -322,7 +316,7 @@ export function CopilotoClient() {
           <button
             type="submit"
             disabled={carregando || !inputTexto.trim()}
-            aria-label="Enviar mensagem para o Copiloto Claude"
+            aria-label="Enviar mensagem para o Claude"
             className="btn-press flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-r from-[#D97757] to-[#EA8466] text-zinc-950 font-bold shadow-md shadow-[#D97757]/30 transition-all hover:brightness-110 active:scale-90 disabled:opacity-30 disabled:hover:brightness-100"
           >
             {carregando ? (

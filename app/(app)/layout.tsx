@@ -33,14 +33,9 @@ export default async function AppLayout({
           <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-emerald-600 to-emerald-400 text-zinc-950 shadow-md shadow-emerald-500/20">
             <Dumbbell className="h-4 w-4 stroke-[2.5]" />
           </div>
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-bold tracking-tight text-white">
-              Studio Brenno Mancini
-            </span>
-            <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">
-              Admin
-            </span>
-          </div>
+          <span className="text-sm font-bold tracking-tight text-white">
+            Studio Brenno Mancini
+          </span>
         </div>
 
         <div className="flex items-center gap-2">

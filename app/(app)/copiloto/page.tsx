@@ -1,7 +1,7 @@
 import { CopilotoClient } from "./copiloto-client";
 
 export const metadata = {
-  title: "Copiloto Claude",
+  title: "Claude",
 };
 
 export default function CopilotoPage() {
