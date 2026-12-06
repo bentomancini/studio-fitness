@@ -1,9 +1,15 @@
 import "server-only";
 
-const DONO_USER_ID = process.env.DONO_USER_ID;
+// IDs (UUID) dos administradores do studio, separados por vírgula.
+// Ficam em .env.local (variável DONO_USER_ID), só no servidor.
+// Ex.: DONO_USER_ID=uuid-do-bento,uuid-do-brenno
+const DONO_USER_IDS = new Set(
+  (process.env.DONO_USER_ID ?? "")
+    .split(",")
+    .map((id) => id.trim())
+    .filter(Boolean)
+);
 
-// Único usuário que pode usar o sistema: o dono do studio.
-// O ID fica em .env.local (variável DONO_USER_ID), só no servidor.
 export function isDono(userId: string | undefined) {
-  return Boolean(userId && DONO_USER_ID && userId === DONO_USER_ID);
+  return Boolean(userId && DONO_USER_IDS.has(userId));
 }

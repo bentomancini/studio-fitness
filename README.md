@@ -33,6 +33,10 @@ Abra http://localhost:3000 no navegador.
    **Aplique também `009_politicas_apenas_dono.sql`** em bancos existentes: ela remove
    políticas antigas permissivas. Migrações locais não são executadas automaticamente
    no Supabase nem pela aplicação.
+6. Para ter **mais de um administrador**, aplique `010_varios_donos.sql`. A lista
+   fica na tabela `public.donos` (e-mails) e os UUIDs vão em `DONO_USER_ID`,
+   separados por vírgula. Cada administrador precisa estar com o e-mail confirmado
+   em **Authentication > Users**.
 
 ## Estrutura
 
